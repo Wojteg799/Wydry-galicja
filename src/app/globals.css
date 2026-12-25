@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+:root {
+  /* Oficjalna paleta marki „Wydry Galicja” (#005338, #FF6900, #151218, #FCF8F5, #FFFFFF) */
+  --bg-app: #fcf8f5;
+  --bg-surface: #ffffff;
+  --bg-surface-muted: #f4efe9;
+  --bg-sidebar: #151218;
+  --bg-sidebar-hover: #211d26;
+  --bg-sidebar-active: #005338;
+
+  --text-primary: #151218;
+  --text-secondary: #433f4a;
+  --text-muted: #6f6978;
+  --text-on-sidebar: #fcf8f5;
+  --text-on-sidebar-muted: #b8b2c0;
+
+  --border-subtle: #e7e0d8;
+  --border-strong: #cfc6bc;
+
+  /* Kolory przewodnie: leśna zieleń #005338 i orientacyjny pomarańcz #FF6900 */
+  --brand-forest: #005338;
+  --brand-forest-hover: #003e2a;
+  --brand-forest-soft: #e6f2ed;
+  --brand-accent: #ff6900;
+  --brand-accent-hover: #e05a00;
+  --brand-accent-soft: #fff0e5;
+
+  /* Statusy */
+  --status-success: #005338;
+  --status-success-soft: #e6f2ed;
+  --status-warning: #c24d00;
+  --status-warning-soft: #fff0e5;
+  --status-danger: #b91c1c;
+  --status-danger-soft: #fee2e2;
+  --status-info: #0369a1;
+  --status-info-soft: #e0f2fe;
+
+  --card-shadow: 0 1px 2px rgba(21, 18, 24, 0.04), 0 6px 18px rgba(21, 18, 24, 0.03);
+}
+
+.dark {
+  --bg-app: #100e13;
+  --bg-surface: #18151d;
+  --bg-surface-muted: #221e29;
+  --bg-sidebar: #0c0a0e;
+  --bg-sidebar-hover: #1d1924;
+  --bg-sidebar-active: #005338;
+
+  --text-primary: #fcf8f5;
+  --text-secondary: #d4ceda;
+  --text-muted: #9c94a6;
+  --text-on-sidebar: #fcf8f5;
+  --text-on-sidebar-muted: #a69eb0;
+
+  --border-subtle: #2a2532;
+  --border-strong: #3f384a;
+
+  --brand-forest: #0b7a55;
+  --brand-forest-hover: #086344;
+  --brand-forest-soft: #0e2e23;
+  --brand-accent: #ff7a1f;
+  --brand-accent-hover: #ff6900;
+  --brand-accent-soft: #361c0a;
+
+  --status-success: #34d399;
+  --status-success-soft: #0c2b20;
+  --status-warning: #ff8c3a;
+  --status-warning-soft: #361c0a;
+  --status-danger: #f87171;
+  --status-danger-soft: #3b1515;
+  --status-info: #38bdf8;
+  --status-info-soft: #0c2b3c;
+
+  --card-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+}
+
+@theme inline {
+  --color-background: var(--bg-app);
+  --color-foreground: var(--text-primary);
+  --font-sans: var(--font-sans-ui), system-ui, sans-serif;
+  --font-display: var(--font-display-brand), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-sans-ui), system-ui, -apple-system, sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display-brand), var(--font-sans-ui), system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-elevated {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--card-shadow);
+}
+
+/* Subtelna siatka topograficzna (SVG pattern w stylu grafiki Wydry Galicja) */
+.topo-surface {
+  background-color: #005338;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='280' viewBox='0 0 420 280' fill='none'%3E%3Cg stroke='%23ffffff' stroke-opacity='0.09' stroke-width='1.2'%3E%3Cpath d='M-20 40 C60 10, 140 80, 220 50 C300 20, 360 70, 440 40'/%3E%3Cpath d='M-20 75 C70 45, 130 115, 225 82 C310 52, 365 102, 440 72'/%3E%3Cpath d='M-20 112 C80 82, 140 150, 235 115 C315 86, 375 134, 440 108'/%3E%3Cpath d='M-20 152 C70 124, 150 190, 240 152 C320 120, 370 172, 440 144'/%3E%3Cpath d='M-20 194 C85 166, 155 230, 250 190 C325 160, 380 212, 440 185'/%3E%3Cpath d='M-20 238 C90 212, 165 265, 255 232 C335 202, 385 248, 440 226'/%3E%3Cellipse cx='315' cy='155' rx='72' ry='48'/%3E%3Cellipse cx='315' cy='155' rx='46' ry='30'/%3E%3Cellipse cx='315' cy='155' rx='22' ry='14'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 420px 280px;
+}
+
+/* Zamknięcie wewnętrznych warstw Leaflet (z-index 400..1000) w lokalnym kontekście */
+.leaflet-container {
+  isolation: isolate;
+  z-index: 0;
+}
+
+/* Wyraźna obwódka fokusu dla dostępności klawiaturowej WCAG 2.2 AA */
+:focus-visible {
+  outline: 2px solid var(--brand-accent);
+  outline-offset: 2px;
+}
