@@ -18,7 +18,7 @@ import {
   type ResultEditorTarget,
 } from "@/components/results/ResultEditorModal";
 import { formatDistanceKm, formatDurationSeconds } from "@/domain/time";
-import type { Event } from "@/domain/types";
+import { ALL_DISCIPLINES, type Event } from "@/domain/types";
 
 export default function EventsDatabasePage() {
   const {
@@ -221,12 +221,11 @@ export default function EventsDatabasePage() {
             }}
           >
             <option value="all">Wszystkie dyscypliny</option>
-            <option value="Marsz na orientację">Marsz na orientację</option>
-            <option value="Bieg na orientację">Bieg na orientację</option>
-            <option value="Bieg górski">Bieg górski</option>
-            <option value="Bieg terenowy">Bieg terenowy</option>
-            <option value="Rajd pieszy">Rajd pieszy</option>
-            <option value="Inne">Inne</option>
+            {ALL_DISCIPLINES.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
           </select>
 
           <select

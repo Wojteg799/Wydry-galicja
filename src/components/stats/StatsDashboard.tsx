@@ -19,6 +19,7 @@ import {
 import { RotateCcw, ExternalLink } from "lucide-react";
 import { useAppData } from "@/components/providers/AppDataProvider";
 import { formatDistanceKm, formatDurationSeconds } from "@/domain/time";
+import { ALL_DISCIPLINES } from "@/domain/types";
 import { computeFullStatistics } from "@/stats/engine";
 import type { DistanceBucket, StatsFilter } from "@/stats/types";
 
@@ -215,12 +216,11 @@ export function StatsDashboard() {
             style={{ backgroundColor: "var(--bg-app)", borderColor: "var(--border-strong)" }}
           >
             <option value="all">Wszystkie dyscypliny</option>
-            <option value="Marsz na orientację">Marsz na orientację</option>
-            <option value="Bieg na orientację">Bieg na orientację</option>
-            <option value="Bieg górski">Bieg górski</option>
-            <option value="Bieg terenowy">Bieg terenowy</option>
-            <option value="Rajd pieszy">Rajd pieszy</option>
-            <option value="Inne">Inne</option>
+            {ALL_DISCIPLINES.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
           </select>
 
           <select

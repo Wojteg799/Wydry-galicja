@@ -27,7 +27,7 @@ import { ChevronLeft, ChevronRight, CalendarPlus, MapPin, Download, ExternalLink
 import { useAppData } from "@/components/providers/AppDataProvider";
 import { generateEventIcs } from "@/domain/ics";
 import { formatDistanceKm } from "@/domain/time";
-import type { Event, ParticipationStatus } from "@/domain/types";
+import { ALL_DISCIPLINES, type Event, type ParticipationStatus } from "@/domain/types";
 import { cn } from "@/lib/utils";
 
 type CalendarView = "month" | "week" | "list" | "year";
@@ -210,12 +210,11 @@ export function LightweightCalendar() {
             }}
           >
             <option value="all">Wszystkie dyscypliny</option>
-            <option value="Marsz na orientację">Marsz na orientację</option>
-            <option value="Bieg na orientację">Bieg na orientację</option>
-            <option value="Bieg górski">Bieg górski</option>
-            <option value="Bieg terenowy">Bieg terenowy</option>
-            <option value="Rajd pieszy">Rajd pieszy</option>
-            <option value="Inne">Inne</option>
+            {ALL_DISCIPLINES.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
           </select>
 
           <select

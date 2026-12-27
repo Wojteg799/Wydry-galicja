@@ -5,22 +5,16 @@ import { useRouter } from "next/navigation";
 import { format as formatDate } from "date-fns";
 import { X, CalendarPlus, ChevronDown, ChevronUp } from "lucide-react";
 import { useAppData } from "@/components/providers/AppDataProvider";
-import type {
-  DatePrecision,
-  Discipline,
-  Event,
-  EventFormat,
-  EventStatus,
+import {
+  ALL_DISCIPLINES,
+  type DatePrecision,
+  type Discipline,
+  type Event,
+  type EventFormat,
+  type EventStatus,
 } from "@/domain/types";
 
-const DISCIPLINES: Discipline[] = [
-  "Marsz na orientację",
-  "Bieg na orientację",
-  "Bieg górski",
-  "Bieg terenowy",
-  "Rajd pieszy",
-  "Inne",
-];
+const DISCIPLINES: readonly Discipline[] = ALL_DISCIPLINES;
 
 const FORMATS: { value: EventFormat; label: string }[] = [
   { value: "indywidualne", label: "Indywidualne" },

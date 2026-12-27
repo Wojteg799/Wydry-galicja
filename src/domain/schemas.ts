@@ -1,14 +1,7 @@
 import { z } from "zod";
-import { CURRENT_SCHEMA_VERSION } from "./types";
+import { ALL_DISCIPLINES, CURRENT_SCHEMA_VERSION } from "./types";
 
-export const disciplineSchema = z.enum([
-  "Marsz na orientację",
-  "Bieg na orientację",
-  "Bieg górski",
-  "Bieg terenowy",
-  "Rajd pieszy",
-  "Inne",
-]);
+export const disciplineSchema = z.enum(ALL_DISCIPLINES);
 
 export const eventStatusSchema = z.enum([
   "planowane",

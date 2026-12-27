@@ -12,13 +12,23 @@ export interface BaseEntity {
   deletedAt: string | null;
 }
 
-export type Discipline =
-  | "Marsz na orientację"
-  | "Bieg na orientację"
-  | "Bieg górski"
-  | "Bieg terenowy"
-  | "Rajd pieszy"
-  | "Inne";
+export const ALL_DISCIPLINES = [
+  "Marsz na orientację",
+  "Bieg na orientację",
+  "Bieg górski",
+  "Bieg terenowy",
+  "Bieg uliczny",
+  "Rajd pieszy",
+  "Nordic Walking",
+  "Kajakiem na orientację",
+  "Rowerem na orientację",
+  "Rowerem elektrycznym na orientację",
+  "Kolarstwo górskie",
+  "Narciarski bieg na orientację",
+  "Inne",
+] as const;
+
+export type Discipline = (typeof ALL_DISCIPLINES)[number];
 
 export type EventStatus = "planowane" | "potwierdzone" | "zakończone" | "odwołane" | "przełożone";
 export type EventFormat = "indywidualne" | "drużynowe" | "mieszane" | "wieloetapowe";

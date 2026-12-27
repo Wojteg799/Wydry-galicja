@@ -16,7 +16,7 @@ import {
 import { useAppData } from "@/components/providers/AppDataProvider";
 import { LazyEventsMap, type MapMarkerItem } from "@/components/map/LazyEventsMap";
 import { haversineDistanceKm } from "@/stats/engine";
-import type { Discipline, Event, UUID } from "@/domain/types";
+import { ALL_DISCIPLINES, type Discipline, type Event, type UUID } from "@/domain/types";
 
 interface GeocodeResultItem {
   label: string;
@@ -417,12 +417,11 @@ export function MapExplorer() {
             style={{ backgroundColor: "var(--bg-app)", borderColor: "var(--border-strong)" }}
           >
             <option value="all">Wszystkie dyscypliny</option>
-            <option value="Marsz na orientację">Marsz na orientację</option>
-            <option value="Bieg na orientację">Bieg na orientację</option>
-            <option value="Bieg górski">Bieg górski</option>
-            <option value="Bieg terenowy">Bieg terenowy</option>
-            <option value="Rajd pieszy">Rajd pieszy</option>
-            <option value="Inne">Inne</option>
+            {ALL_DISCIPLINES.map((d) => (
+              <option key={d} value={d}>
+                {d}
+              </option>
+            ))}
           </select>
 
           <select
