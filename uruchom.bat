@@ -60,11 +60,26 @@ call npm.cmd install
 if errorlevel 1 goto err
 
 :deps_ok
-if exist ".next\BUILD_ID" goto start_server
+set "NEED_BUILD=0"
+if not exist ".next\BUILD_ID" set "NEED_BUILD=1"
 
-echo Budowanie aplikacji (jednorazowo przed uruchomieniem)...
+set "CURRENT_REV="
+where git >nul 2>&1
+if errorlevel 1 goto after_rev_check
+for /f "delims=" %%i in ('git rev-parse HEAD 2^>nul') do set "CURRENT_REV=%%i"
+if not defined CURRENT_REV goto after_rev_check
+
+set "BUILT_REV="
+if exist ".next\WYDRY_BUILT_REV" set /p BUILT_REV=<".next\WYDRY_BUILT_REV"
+if /I not "%CURRENT_REV%"=="%BUILT_REV%" set "NEED_BUILD=1"
+
+:after_rev_check
+if "%NEED_BUILD%"=="0" goto start_server
+
+echo Budowanie aplikacji (nowa wersja lub pierwsze uruchomienie)...
 call npm.cmd run build
 if errorlevel 1 goto err
+if defined CURRENT_REV >".next\WYDRY_BUILT_REV" echo %CURRENT_REV%
 
 :start_server
 echo Uruchamianie gotowej aplikacji pod adresem http://localhost:3000 ...
